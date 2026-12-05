@@ -1,0 +1,11 @@
+<Project>
+  <!-- Settings shared by every C# project in this repository. -->
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <WarningLevel>4</WarningLevel>
+    <Deterministic>true</Deterministic>
+    <Company>Call Stack Recorder</Company>
+    <Product>Call Stack Recorder</Product>
+    <Copyright>Copyright © 2026</Copyright>
+  </PropertyGroup>
+</Project>

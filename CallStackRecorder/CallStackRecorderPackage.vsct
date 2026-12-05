@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CommandTable xmlns="http://schemas.microsoft.com/VisualStudio/2005-10-18/CommandTable" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <Extern href="stdidcmd.h" />
+  <Extern href="vsshlids.h" />
+
+  <!-- Tools > Call Stack Recorder > { Start Recording, Stop Recording | Open Current Recording File, Open Output Folder } -->
+  <Commands package="guidCallStackRecorderPackage">
+
+    <Menus>
+      <Menu guid="guidCallStackRecorderCmdSet" id="RecorderMenu" priority="0x0100" type="Menu">
+        <Parent guid="guidCallStackRecorderCmdSet" id="ToolsMenuGroup" />
+        <Strings>
+          <ButtonText>Call Stack Recorder</ButtonText>
+          <CommandName>Call Stack Recorder</CommandName>
+        </Strings>
+      </Menu>
+    </Menus>
+
+    <Groups>
+      <Group guid="guidCallStackRecorderCmdSet" id="ToolsMenuGroup" priority="0x0600">
+        <Parent guid="guidSHLMainMenu" id="IDM_VS_MENU_TOOLS" />
+      </Group>
+      <Group guid="guidCallStackRecorderCmdSet" id="RecordingGroup" priority="0x0100">
+        <Parent guid="guidCallStackRecorderCmdSet" id="RecorderMenu" />
+      </Group>
+      <Group guid="guidCallStackRecorderCmdSet" id="FilesGroup" priority="0x0200">
+        <Parent guid="guidCallStackRecorderCmdSet" id="RecorderMenu" />
+      </Group>
+    </Groups>
+
+    <!--
+      Stop Recording and Open Current Recording File start disabled: until the package loads (on the first
+      command) nothing can be recording and no file exists. After loading, BeforeQueryStatus decides.
+      The canonical names make the commands available to the Command Window and DTE.ExecuteCommand,
+      for example: CallStackRecorder.StartRecording
+    -->
+    <Buttons>
+      <Button guid="guidCallStackRecorderCmdSet" id="cmdidStartRecording" priority="0x0100" type="Button">
+        <Parent guid="guidCallStackRecorderCmdSet" id="RecordingGroup" />
+        <Strings>
+          <ButtonText>Start Recording</ButtonText>
+          <CanonicalName>.CallStackRecorder.StartRecording</CanonicalName>
+          <LocCanonicalName>.CallStackRecorder.StartRecording</LocCanonicalName>
+        </Strings>
+      </Button>
+
+      <Button guid="guidCallStackRecorderCmdSet" id="cmdidStopRecording" priority="0x0200" type="Button">
+        <Parent guid="guidCallStackRecorderCmdSet" id="RecordingGroup" />
+        <CommandFlag>DefaultDisabled</CommandFlag>
+        <Strings>
+          <ButtonText>Stop Recording</ButtonText>
+          <CanonicalName>.CallStackRecorder.StopRecording</CanonicalName>
+          <LocCanonicalName>.CallStackRecorder.StopRecording</LocCanonicalName>
+        </Strings>
+      </Button>
+
+      <Button guid="guidCallStackRecorderCmdSet" id="cmdidOpenRecordingFile" priority="0x0100" type="Button">
+        <Parent guid="guidCallStackRecorderCmdSet" id="FilesGroup" />
+        <CommandFlag>DefaultDisabled</CommandFlag>
+        <Strings>
+          <ButtonText>Open Current Recording File</ButtonText>
+          <CanonicalName>.CallStackRecorder.OpenCurrentRecordingFile</CanonicalName>
+          <LocCanonicalName>.CallStackRecorder.OpenCurrentRecordingFile</LocCanonicalName>
+        </Strings>
+      </Button>
+
+      <Button guid="guidCallStackRecorderCmdSet" id="cmdidOpenOutputFolder" priority="0x0200" type="Button">
+        <Parent guid="guidCallStackRecorderCmdSet" id="FilesGroup" />
+        <Strings>
+          <ButtonText>Open Output Folder</ButtonText>
+          <CanonicalName>.CallStackRecorder.OpenOutputFolder</CanonicalName>
+          <LocCanonicalName>.CallStackRecorder.OpenOutputFolder</LocCanonicalName>
+        </Strings>
+      </Button>
+    </Buttons>
+  </Commands>
+
+  <Symbols>
+    <GuidSymbol name="guidCallStackRecorderPackage" value="{0b896f89-5661-45e5-bc0f-697915d40198}" />
+
+    <GuidSymbol name="guidCallStackRecorderCmdSet" value="{3bdc8338-b680-4c80-852a-a9e72045ffc0}">
+      <IDSymbol name="RecorderMenu" value="0x1000" />
+      <IDSymbol name="ToolsMenuGroup" value="0x1020" />
+      <IDSymbol name="RecordingGroup" value="0x1021" />
+      <IDSymbol name="FilesGroup" value="0x1022" />
+      <IDSymbol name="cmdidStartRecording" value="0x0100" />
+      <IDSymbol name="cmdidStopRecording" value="0x0101" />
+      <IDSymbol name="cmdidOpenRecordingFile" value="0x0102" />
+      <IDSymbol name="cmdidOpenOutputFolder" value="0x0103" />
+    </GuidSymbol>
+  </Symbols>
+</CommandTable>

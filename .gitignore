@@ -1,0 +1,22 @@
+# Build output
+bin/
+obj/
+x64/
+x86/
+Debug/
+Release/
+artifacts/
+TestResults/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.VC.db
+*.VC.opendb
+*.ipch
+ipch/
+
+# NuGet
+packages/
+*.nupkg

@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    End-to-end tests that drive a Visual Studio Experimental Instance through DTE automation:
+    the extension under test runs inside that instance, exactly as it does for a user.
+    See README.md for how to run them (they need Visual Studio 2022 and a desktop session).
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <RootNamespace>CallStackRecorder.IntegrationTests</RootNamespace>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="EnvDTE" Version="17.0.32112.339" />
+    <PackageReference Include="EnvDTE80" Version="17.0.32112.339" />
+    <PackageReference Include="EnvDTE90a" Version="17.0.32112.339" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CallStackRecorder.Core\CallStackRecorder.Core.csproj" />
+  </ItemGroup>
+
+</Project>
